@@ -1,0 +1,19 @@
+{
+  "id": "mub-dimension-six-four-bases",
+  "title": "Do four mutually unbiased bases exist in complex dimension 6?",
+  "statement": "Two orthonormal bases $\\{|\\psi_j\\rangle\\}_{j=1}^d$ and $\\{|\\phi_k\\rangle\\}_{k=1}^d$ of $\\mathbb{C}^d$ are mutually unbiased (MUBs) if $|\\langle \\psi_j | \\phi_k \\rangle|^2 = 1/d$ for all $j, k \\in \\{1,\\dots,d\\}$. For every $d \\ge 2$, at most $d+1$ pairwise mutually unbiased bases can exist, and $d+1$ bases are known whenever $d$ is a prime power. Dimension $d = 6$ is the smallest non-prime-power dimension. Zauner (1999) conjectured that at most $3$ mutually unbiased bases exist in $\\mathbb{C}^6$.\n\n**Question.** Prove (Lean) that no four pairwise mutually unbiased orthonormal bases exist in $\\mathbb{C}^6$, or exhibit four explicit $6 \\times 6$ unitary matrices $U_0 = I, U_1, U_2, U_3$ whose columns form four pairwise mutually unbiased bases (certified via an exact algebraic or interval-arithmetic certificate).",
+  "why_open": "Stated by Zauner (1999, PhD thesis; Int. J. Quantum Inf. 9, 445-507, 2011) and listed as Open Quantum Problem #13 (IQOQI / Krueger-Werner, arXiv:quant-ph/0504166). Grassl (arXiv:quant-ph/0406175) and Brierley-Weigert (arXiv:0808.1614, arXiv:0901.4051) proved non-extendibility for special families of 3 MUBs in d=6, and numerical searches have found no 4-MUB tuple, but a general proof for all continuous families in C^6 remains open.",
+  "references": [
+    "https://arxiv.org/abs/quant-ph/0406175",
+    "https://arxiv.org/abs/quant-ph/0504166",
+    "https://arxiv.org/abs/0808.1614",
+    "https://arxiv.org/abs/0901.4051"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Negative direction (non-existence of 4 MUBs in C^6): Lean 4 proof over C^6 unitary matrices / complex inner products. Positive direction (existence): explicit 6x6 unitary matrices with exact algebraic or certified interval verification of unitarity and |u_i^H v_j|^2 = 1/6.",
+  "proposer": "bigdegenenergy"
+}
