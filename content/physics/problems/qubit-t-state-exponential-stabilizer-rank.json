@@ -1,0 +1,16 @@
+{
+  "id": "qubit-t-state-exponential-stabilizer-rank",
+  "title": "Does the exact stabilizer rank of qubit T states grow exponentially?",
+  "statement": "Let \\(|T\\rangle=(|0\\rangle+e^{i\\pi/4}|1\\rangle)/\\sqrt{2}\\). An \\(n\\)-qubit stabilizer state is a unit vector fixed by every element of an abelian subgroup of the \\(n\\)-qubit Pauli group of order \\(2^n\\) that does not contain \\(-I\\). Let \\(\\chi_n\\) be the smallest integer \\(r\\) for which \\(|T\\rangle^{\\otimes n}\\) is an exact complex linear combination of \\(r\\) such states. Determine whether there exist \\(c>0\\) and an integer \\(n_0\\ge 1\\) such that \\(\\chi_n\\ge 2^{cn}\\) for every \\(n\\ge n_0\\).",
+  "why_open": "The cited work improves exponential upper bounds by constructing stabilizer decompositions. Known lower bounds do not establish a positive exponential rate for these tensor powers. Such a rate would show that every exact stabilizer decomposition of the T-state tensor powers requires exponentially many terms.",
+  "references": [
+    "https://arxiv.org/abs/2612.26983v1"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Provide a Lean proof of the quantified statement or its negation, with no sorry or additional axioms. Formalize exact equality over the complex numbers and allow arbitrary n-qubit stabilizer states, including entangled ones. The phase may be defined algebraically as \\((1+i)/\\sqrt{2}\\).",
+  "proposer": "bigdegenenergy"
+}
