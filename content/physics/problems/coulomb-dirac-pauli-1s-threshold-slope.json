@@ -1,0 +1,17 @@
+{
+  "id": "coulomb-dirac-pauli-1s-threshold-slope",
+  "title": "Certified threshold slope of the anomalous Coulomb\u2013Dirac 1s level",
+  "statement": "Consider an electron in the Coulomb field of a point nucleus. In units \\(\\hbar=c=m_e=1\\), fix \\(\\alpha=1/137.035999084\\), set \\(a=\\alpha/(2\\pi)\\) and \\(\\nu=Z\\alpha\\), and let \\(Z\\) vary continuously. In the \\(\\kappa=-1\\) channel, take the self-adjoint radial Dirac\u2013Pauli operator on \\(L^2((0,\\infty),dr;\\mathbb C^2)\\) with diagonal entries \\(1-\\nu/r\\) and \\(-1-\\nu/r\\), upper off-diagonal entry \\(-d/dr-1/r-a\\nu/(2r^2)\\), and lower off-diagonal entry \\(d/dr-1/r-a\\nu/(2r^2)\\). Let \\(E_{1s}(Z)\\) be the gap eigenvalue continued from the weak-coupling 1s level, characterized by \\(E_{1s}(Z)=1-\\nu^2/2+o(\\nu^2)\\) as \\(Z\\downarrow0\\). Let \\(Z_*\\) be the upper endpoint of its maximal continuation as an isolated eigenvalue in \\((-1,1)\\). Prove that the branch reaches \\(-1\\) at \\(Z_*\\) and certify its one-sided slope \\(s_*=\\lim_{Z\\uparrow Z_*}(E_{1s}(Z)+1)/(Z-Z_*)\\).",
+  "why_open": "The cited paper reports that the 1s level reaches the lower continuum near \\(Z=159.32\\) and finds a finite slope numerically. Its interval-arithmetic certification concerns zero-energy crossings, not the slope at the continuum edge. At that edge the eigenvalue ceases to be isolated, so the usual interior perturbation formula does not by itself justify taking the limit.",
+  "references": [
+    "https://arxiv.org/abs/2612.25807v1"
+  ],
+  "fields": [
+    "Atomic & Molecular",
+    "Mathematical Physics"
+  ],
+  "verify": "certified",
+  "verify_note": "Provide a rational enclosure for \\(Z_*\\) contained in \\((159,160)\\) and a rational enclosure for \\(s_*\\) of width at most \\(10^{-4}\\) lying strictly below zero. The certificate must identify the threshold with the continued 1s branch and prove existence of the one-sided limit. Enclosures at finitely many subcritical charges without a uniform error bound as \\(Z\\uparrow Z_*\\) do not suffice.",
+  "quantity": "The one-sided slope s_* in electron rest-energy units per unit nuclear charge.",
+  "proposer": "bigdegenenergy"
+}
