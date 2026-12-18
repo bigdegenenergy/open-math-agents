@@ -1,40 +1,78 @@
 import OMAReductions.R_CollatzConjecture_collatz_conjecture_R3_H1_R2_H2_R2_H2_R1
+import Mathlib
 
-/-!
-The reduction and first proof are due to Oceanswave in PR #176240.
-Induct on the dyadic endpoint. Each doubling adds one shell, so the
-error from the initial interval stays fixed throughout the induction.
--/
+/-! Dyadic-shell density to natural density for
+`CollatzConjecture.collatz_conjecture.R3.H1.R2.H2.R2.H2.R1.H1`.
 
-theorem OMA.solution :
-    OMA.R_CollatzConjecture_collatz_conjecture_R3_H1_R2_H2_R2_H2_R1.H1 := by
-  classical
-  intro P shells d hd
-  obtain ⟨K, shell⟩ := shells (4 * d) (by omega)
-  have bound (j : ℕ) (hj : K ≤ j) : ∀ S : Finset ℕ,
-      (∀ n ∈ S, n < 2 ^ j ∧ P n) → 4 * d * S.card ≤ 4 * d * 2 ^ K + 2 ^ j := by
-    induction j, hj using Nat.le_induction with
-    | base =>
-      intro S hS
-      have sub : S ⊆ Finset.range (2 ^ K) := fun n hn => Finset.mem_range.mpr (hS n hn).1
-      have size : S.card ≤ 2 ^ K := by simpa using Finset.card_le_card sub
-      exact (Nat.mul_le_mul_left (4 * d) size).trans (Nat.le_add_right _ _)
-    | succ j hj ih =>
-      intro S hS
-      let low (n : ℕ) := n < 2 ^ j
-      have lo := ih (S.filter low) fun n hn =>
-        ⟨(Finset.mem_filter.mp hn).2, (hS n (Finset.mem_filter.mp hn).1).2⟩
-      have hi := shell j hj (S.filter fun n => ¬ low n) fun n hn =>
-        ⟨Nat.le_of_not_gt (Finset.mem_filter.mp hn).2, hS n (Finset.mem_filter.mp hn).1⟩
-      rw [← S.card_filter_add_card_filter_not low, Nat.mul_add, pow_succ]
-      omega
-  refine ⟨(4 * d + 1) * 2 ^ K + 1, fun X hX S hS => ?_⟩
-  rw [Nat.add_mul, one_mul] at hX
-  have startPos : 0 < (2 : ℕ) ^ K := pow_pos (by decide) _
-  have ksmall := Nat.le_log_of_pow_le (by decide : 1 < 2) (show 2 ^ K ≤ X by omega)
-  have top := Nat.lt_pow_succ_log_self (by decide : 1 < 2) X
-  have count := bound (Nat.log 2 X + 1) (by omega) S fun n hn =>
-    ⟨(hS n hn).1.trans top, (hS n hn).2⟩
-  have floorBound := Nat.pow_log_le_self 2 (show X ≠ 0 by omega)
-  rw [pow_succ, Nat.mul_assoc 4 d S.card] at count
+Take `K` with `4 * d * #(P ∩ [2 ^ k, 2 ^ (k + 1))) < 2 ^ k` for `k ≥ K`. Induction on `i` gives
+`4 * d * #(P ∩ [0, 2 ^ (K + i))) ≤ 4 * d * 2 ^ K + 2 ^ (K + i)`. For `X ≥ 4 * d * 2 ^ K + 2 ^ K`
+and `m = Nat.log 2 X`, `2 ^ (m + 1) ≤ 2 * X`, so `4 * d * #S ≤ 4 * d * 2 ^ K + 2 * X < 4 * X`. -/
+
+section CollatzProof
+
+open Classical
+
+namespace OMA.P_CollatzConjecture_collatz_conjecture_R3_H1_R2_H2_R2_H2_R1_H1
+
+theorem split (P : ℕ → Prop) [DecidablePred P] (a b : ℕ) (h : a ≤ b) :
+    ((Finset.range b).filter P).card =
+      ((Finset.range a).filter P).card + ((Finset.Ico a b).filter P).card := by
+  rw [Finset.card_filter, Finset.card_filter, Finset.card_filter]
+  exact (Finset.sum_range_add_sum_Ico _ h).symm
+
+theorem grow (P : ℕ → Prop) [DecidablePred P] (d K : ℕ)
+    (hA : ∀ k : ℕ, K ≤ k → 4 * (d * ((Finset.Ico (2 ^ k) (2 ^ (k + 1))).filter P).card) < 2 ^ k) :
+    ∀ i : ℕ, 4 * (d * ((Finset.range (2 ^ (K + i))).filter P).card) ≤
+      4 * (d * 2 ^ K) + 2 ^ (K + i) := by
+  intro i
+  induction i with
+  | zero =>
+    have hc : ((Finset.range (2 ^ (K + 0))).filter P).card ≤ 2 ^ K := by
+      calc ((Finset.range (2 ^ (K + 0))).filter P).card ≤ (Finset.range (2 ^ (K + 0))).card :=
+            Finset.card_filter_le _ _
+        _ = 2 ^ K := by simp
+    have := Nat.mul_le_mul_left d hc
+    have h0 : 0 ≤ 2 ^ (K + 0) := Nat.zero_le _
+    omega
+  | succ i ih =>
+    have hs := split P (2 ^ (K + i)) (2 ^ (K + i + 1))
+      (Nat.pow_le_pow_right (by norm_num) (by omega))
+    have ha := hA (K + i) (by omega)
+    rw [show K + (i + 1) = K + i + 1 by omega, hs, Nat.mul_add, Nat.mul_add]
+    have e : 2 ^ (K + i + 1) = 2 * 2 ^ (K + i) := by ring
+    omega
+
+end OMA.P_CollatzConjecture_collatz_conjecture_R3_H1_R2_H2_R2_H2_R1_H1
+
+open OMA.P_CollatzConjecture_collatz_conjecture_R3_H1_R2_H2_R2_H2_R1_H1 in
+theorem OMA.solution : OMA.R_CollatzConjecture_collatz_conjecture_R3_H1_R2_H2_R2_H2_R1.H1 := by
+  intro P hP d hd
+  obtain ⟨K, hK⟩ := hP (4 * d) (by omega)
+  have hA : ∀ k : ℕ, K ≤ k →
+      4 * (d * ((Finset.Ico (2 ^ k) (2 ^ (k + 1))).filter P).card) < 2 ^ k := by
+    intro k hk
+    have h := hK k hk ((Finset.Ico (2 ^ k) (2 ^ (k + 1))).filter P) (by
+      intro n hn
+      simp only [Finset.mem_filter, Finset.mem_Ico] at hn
+      exact ⟨hn.1.1, hn.1.2, hn.2⟩)
+    rw [Nat.mul_assoc] at h
+    exact h
+  have hg := grow P d K hA
+  refine ⟨4 * (d * 2 ^ K) + 2 ^ K, fun X hX S hS => ?_⟩
+  have hK1 := @Nat.one_le_two_pow K
+  have hXpos : 0 < X := by omega
+  have hlow : 2 ^ Nat.log 2 X ≤ X := Nat.pow_log_le_self 2 hXpos.ne'
+  have hup : X < 2 ^ (Nat.log 2 X + 1) := Nat.lt_pow_succ_log_self (by decide) X
+  have hKm : K ≤ Nat.log 2 X := Nat.le_log_of_pow_le (by decide) (by omega)
+  have hi := hg (Nat.log 2 X + 1 - K)
+  rw [show K + (Nat.log 2 X + 1 - K) = Nat.log 2 X + 1 by omega] at hi
+  have hsub : S ⊆ (Finset.range (2 ^ (Nat.log 2 X + 1))).filter P := by
+    intro n hn
+    obtain ⟨h1, h2⟩ := hS n hn
+    simp only [Finset.mem_filter, Finset.mem_range]
+    exact ⟨by omega, h2⟩
+  have hc := Nat.mul_le_mul_left d (Finset.card_le_card hsub)
+  have e : 2 ^ (Nat.log 2 X + 1) = 2 * 2 ^ Nat.log 2 X := by ring
   omega
+
+end CollatzProof
