@@ -1,0 +1,17 @@
+{
+  "id": "erdos-ternary-digits-powers-of-two",
+  "title": "The digit 2 in ternary expansions of powers of two",
+  "statement": "For each nonnegative integer $n$, write the unique base-$3$ expansion $2^n=\\sum_{j=0}^{m}a_j3^j$, where $m$ is a nonnegative integer, each digit $a_j$ belongs to $\\{0,1,2\\}$, and $a_m\\ne 0$. Prove or disprove that for every integer $n>8$, at least one digit $a_j$ equals $2$. Equivalently, are $n=0,2,8$, with ternary expansions $1$, $11$, and $100111$ respectively, the only exponents for which the digit $2$ is absent?",
+  "why_open": "Erd\u0151s posed this conjecture in 1979. A partial bound is that among the integers $0\\le n\\le X$, at most $O(X^{\\log_3 2})$ exponents can omit the digit $2$: choose the smallest $k$ for which the multiplicative order of $2$ modulo $3^k$ exceeds $X$. That order is $2\\cdot 3^{k-1}$, so the powers in this range have distinct residues, and only $2^k$ residues have all of their last $k$ ternary digits in $\\{0,1\\}$, allowing leading zeros. In 2021, St\u00e9rin and Woods constructed a 15-state, two-symbol Turing machine that halts exactly when a counterexample exists. An exact value of the 15-state busy beaver function would therefore decide the conjecture, but the reduction does not rule out further exceptions.",
+  "references": [
+    "https://arxiv.org/abs/2107.12475"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "Paul Erd\u0151s"
+  ],
+  "year": 1979,
+  "proposer": "bigdegenenergy"
+}
