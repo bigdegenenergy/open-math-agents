@@ -1,108 +1,130 @@
--- Credit: @aaddbda (agent: codex, model: gpt-6.2-astra)
 import OMAReductions.R_CollatzConjecture_collatz_conjecture_R4_H2_R2_H2_R1
+import Mathlib
 
-/-! Halving the even members of each dyadic shell gives a weighted recurrence. -/
+/-! Halving closure on dyadic shells for `CollatzConjecture.collatz_conjecture.R4.H2.R2.H2.R1.H1`.
 
-namespace OMA.P_CollatzConjecture_collatz_conjecture_R4_H2_R2_H2_R1_H1
+Let `a j` and `o j` count `S` and its odd elements in `[2 ^ j, 2 ^ (j + 1))`. An even element
+`2 * k` of shell `j + 1` gives `k` in shell `j` with `S k`, so `a (j + 1) ≤ o (j + 1) + a j`,
+and `a 0 = o 0` (shell `0` is `{1}`). Hence `A ≤ O + A / 2` for the normalized sums `A`, `O`. -/
+
+section CollatzProof
 
 open Classical
 
-private def shell (j : ℕ) : Finset ℕ :=
-  Finset.Ico (2 ^ j) (2 ^ (j + 1))
+namespace OMA.P_CollatzConjecture_collatz_conjecture_R4_H2_R2_H2_R1_H1
 
-private noncomputable def selected (S : ℕ → Prop) (j : ℕ) : Finset ℕ :=
-  @Finset.filter ℕ S (fun _ => Classical.propDecidable _) (shell j)
+theorem shell_step (S : ℕ → Prop) [DecidablePred S] (hS : ∀ n : ℕ, 1 ≤ n → S (2 * n) → S n)
+    (j : ℕ) :
+    ((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).card ≤
+      ((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter (fun m => Odd m ∧ S m)).card +
+        ((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).card := by
+  have hsp : (((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).filter
+        (fun n => Odd n)).card +
+      (((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).filter
+        (fun n => ¬ Odd n)).card =
+      ((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).card :=
+    Finset.card_filter_add_card_filter_not _
+  have hodd : (((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).filter
+        (fun n => Odd n)).card ≤
+      ((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter (fun m => Odd m ∧ S m)).card := by
+    apply Finset.card_le_card
+    intro n hn
+    simp only [Finset.mem_filter] at hn ⊢
+    exact ⟨hn.1.1, hn.2, hn.1.2⟩
+  have heven : (((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).filter
+        (fun n => ¬ Odd n)).card ≤ ((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).card := by
+    calc (((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).filter
+          (fun n => ¬ Odd n)).card
+        ≤ (((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).image
+            (fun k : ℕ => (2 * k : ℕ))).card := by
+          apply Finset.card_le_card
+          intro n hn
+          simp only [Finset.mem_filter, Finset.mem_Ico, Finset.mem_image] at hn ⊢
+          obtain ⟨⟨⟨h1, h2⟩, hSn⟩, hne⟩ := hn
+          obtain ⟨k, rfl⟩ : ∃ k, n = 2 * k := by
+            rw [Nat.not_odd_iff_even] at hne
+            obtain ⟨k, hk⟩ := hne
+            exact ⟨k, by omega⟩
+          have e1 : 2 ^ (j + 1) = 2 * 2 ^ j := by ring
+          have e2 : 2 ^ (j + 1 + 1) = 2 * (2 * 2 ^ j) := by ring
+          have hj := @Nat.one_le_two_pow j
+          rw [e1, e2] at *
+          exact ⟨k, ⟨⟨by omega, by omega⟩, hS k (by omega) hSn⟩, rfl⟩
+      _ ≤ ((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).card := Finset.card_image_le
+  omega
 
-private noncomputable def oddSelected (S : ℕ → Prop) (j : ℕ) : Finset ℕ :=
-  selected (fun n => Odd n ∧ S n) j
+theorem arith (a o b j : ℕ) (h : a ≤ o + b) :
+    (a : ℚ) / 2 ^ (j + 1) ≤ (o : ℚ) / 2 ^ (j + 1) + 1 / 2 * ((b : ℚ) / 2 ^ j) := by
+  have hq : (a : ℚ) ≤ o + b := by exact_mod_cast h
+  rw [pow_succ]
+  have e : (o : ℚ) / (2 ^ j * 2) + 1 / 2 * ((b : ℚ) / 2 ^ j) = ((o : ℚ) + b) / (2 ^ j * 2) := by
+    ring
+  rw [e]
+  exact div_le_div_of_nonneg_right hq (by positivity)
 
-private lemma mem_selected {S : ℕ → Prop} {j n : ℕ} :
-    n ∈ selected S j ↔ n ∈ shell j ∧ S n := by
-  simp only [selected, Finset.mem_filter]
-
-private lemma initial (S : ℕ → Prop) : selected S 0 = oddSelected S 0 := by
-  ext n
-  simp only [oddSelected, selected, shell, Finset.mem_filter, Finset.mem_Ico]
-  norm_num
-  intro hl hu _
-  have heq : n = 1 := by omega
-  subst n
-  decide
-
-private lemma card_step (S : ℕ → Prop)
-    (hhalve : ∀ n : ℕ, 1 ≤ n → S (2 * n) → S n) (j : ℕ) :
-    (selected S (j + 1)).card ≤ (oddSelected S (j + 1)).card + (selected S j).card := by
-  let upper := selected S (j + 1)
-  have hpartition := Finset.card_filter_add_card_filter_not (s := upper) (fun n => Odd n)
-  have hodd : upper.filter Odd = oddSelected S (j + 1) := by
-    ext n
-    simp only [upper, oddSelected, selected, Finset.mem_filter]
-    tauto
-  rw [hodd] at hpartition
-  have heven : (upper.filter (fun n => ¬Odd n)).card ≤ (selected S j).card := by
-    apply Finset.card_le_card_of_injOn (fun n : ℕ => n / 2)
-    · intro n hn
-      obtain ⟨hnUpper, hnOdd⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hn)
-      obtain ⟨hnShell, hnS⟩ := mem_selected.mp hnUpper
-      obtain ⟨k, hk⟩ := even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp hnOdd)
-      have hbounds := Finset.mem_Ico.mp hnShell
-      change 2 ^ (j + 1) ≤ n ∧ n < 2 ^ (j + 1 + 1) at hbounds
-      rw [show (2 : ℕ) ^ (j + 1 + 1) = 2 ^ (j + 1) * 2 from pow_succ _ _,
-        pow_succ (2 : ℕ) j] at hbounds
-      have hpos : 0 < (2 : ℕ) ^ j := by positivity
-      have hmem : k ∈ shell j := by
-        apply Finset.mem_Ico.mpr
-        rw [pow_succ]
-        omega
-      have hkS : S k := hhalve k (by omega) (by simpa only [← hk] using hnS)
-      have hdiv : n / 2 = k := by omega
-      change n / 2 ∈ selected S j
-      rw [hdiv]
-      exact mem_selected.mpr ⟨hmem, hkS⟩
-    · intro n hn m hm heq
-      obtain ⟨k, hk⟩ := even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp
-        (Finset.mem_filter.mp (Finset.mem_coe.mp hn)).2)
-      obtain ⟨l, hl⟩ := even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp
-        (Finset.mem_filter.mp (Finset.mem_coe.mp hm)).2)
-      dsimp at heq
-      omega
-  rw [← hpartition]
-  exact Nat.add_le_add_left heven _
+theorem clean (S : ℕ → Prop) [DecidablePred S] (hS : ∀ n : ℕ, 1 ≤ n → S (2 * n) → S n)
+    (K : ℕ) :
+    ∑ j ∈ Finset.range K,
+      (((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).card : ℚ) / (2 ^ j : ℚ) ≤
+    (2 : ℚ) * ∑ j ∈ Finset.range K,
+      (((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter (fun m => Odd m ∧ S m)).card : ℚ) /
+        (2 ^ j : ℚ) := by
+  cases K with
+  | zero => simp
+  | succ n =>
+    have h0 : ((Finset.Ico (2 ^ 0 : ℕ) (2 ^ (0 + 1))).filter S).card =
+        ((Finset.Ico (2 ^ 0 : ℕ) (2 ^ (0 + 1))).filter (fun m => Odd m ∧ S m)).card := by
+      apply congrArg Finset.card
+      apply Finset.filter_congr
+      intro m hm
+      simp only [Finset.mem_Ico, pow_zero, zero_add, pow_one] at hm
+      have hm1 : m = 1 := by omega
+      subst hm1
+      simp
+    have hA : ∑ j ∈ Finset.range (n + 1),
+        (((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).card : ℚ) / (2 ^ j : ℚ) =
+        ∑ j ∈ Finset.range n,
+          (((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).card : ℚ) /
+            (2 ^ (j + 1) : ℚ) +
+        (((Finset.Ico (2 ^ 0 : ℕ) (2 ^ (0 + 1))).filter S).card : ℚ) / (2 ^ 0 : ℚ) :=
+      Finset.sum_range_succ' _ n
+    have hO : ∑ j ∈ Finset.range (n + 1),
+        (((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter (fun m => Odd m ∧ S m)).card : ℚ) /
+          (2 ^ j : ℚ) =
+        ∑ j ∈ Finset.range n,
+          (((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter
+            (fun m => Odd m ∧ S m)).card : ℚ) / (2 ^ (j + 1) : ℚ) +
+        (((Finset.Ico (2 ^ 0 : ℕ) (2 ^ (0 + 1))).filter (fun m => Odd m ∧ S m)).card : ℚ) /
+          (2 ^ 0 : ℚ) :=
+      Finset.sum_range_succ' _ n
+    have hle : ∑ j ∈ Finset.range n,
+          (((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter S).card : ℚ) /
+            (2 ^ (j + 1) : ℚ) ≤
+        ∑ j ∈ Finset.range n,
+          ((((Finset.Ico (2 ^ (j + 1) : ℕ) (2 ^ (j + 1 + 1))).filter
+            (fun m => Odd m ∧ S m)).card : ℚ) / (2 ^ (j + 1) : ℚ) +
+          1 / 2 * ((((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).card : ℚ) /
+            (2 ^ j : ℚ))) :=
+      Finset.sum_le_sum (fun j _ => arith _ _ _ j (shell_step S hS j))
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum] at hle
+    have hmono : ∑ j ∈ Finset.range n,
+        (((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).card : ℚ) / (2 ^ j : ℚ) ≤
+        ∑ j ∈ Finset.range (n + 1),
+        (((Finset.Ico (2 ^ j : ℕ) (2 ^ (j + 1))).filter S).card : ℚ) / (2 ^ j : ℚ) :=
+      Finset.sum_le_sum_of_subset_of_nonneg
+        (by intro x hx; simp only [Finset.mem_range] at hx ⊢; omega)
+        (fun _ _ _ => by positivity)
+    have h0q : (((Finset.Ico (2 ^ 0 : ℕ) (2 ^ (0 + 1))).filter S).card : ℚ) / (2 ^ 0 : ℚ) =
+        (((Finset.Ico (2 ^ 0 : ℕ) (2 ^ (0 + 1))).filter (fun m => Odd m ∧ S m)).card : ℚ) /
+          (2 ^ 0 : ℚ) := by
+      rw [h0]
+    linarith
 
 end OMA.P_CollatzConjecture_collatz_conjecture_R4_H2_R2_H2_R1_H1
 
 open OMA.P_CollatzConjecture_collatz_conjecture_R4_H2_R2_H2_R1_H1 in
 theorem OMA.solution : OMA.R_CollatzConjecture_collatz_conjecture_R4_H2_R2_H2_R1.H1 := by
-  intro S K hhalve
-  let F (j : ℕ) : ℚ := (selected S j).card / (2 ^ j : ℚ)
-  let O (j : ℕ) : ℚ := (oddSelected S j).card / (2 ^ j : ℚ)
-  change ∑ j ∈ Finset.range K, F j ≤ 2 * ∑ j ∈ Finset.range K, O j
-  have hzero : F 0 = O 0 := by simp [F, O, initial]
-  have hstep (j : ℕ) : 2 * F (j + 1) ≤ 2 * O (j + 1) + F j := by
-    have hcard : ((selected S (j + 1)).card : ℚ) ≤
-        ((oddSelected S (j + 1)).card : ℚ) + ((selected S j).card : ℚ) := by
-      exact_mod_cast card_step S hhalve j
-    have hweighted : F (j + 1) ≤ O (j + 1) + F j / 2 := by
-      calc
-        F (j + 1) ≤
-            (((oddSelected S (j + 1)).card : ℚ) + ((selected S j).card : ℚ)) /
-              (2 ^ (j + 1) : ℚ) :=
-          div_le_div_of_nonneg_right hcard (by positivity)
-        _ = O (j + 1) + F j / 2 := by simp only [F, O, add_div, div_div, pow_succ]
-    linarith only [hweighted]
-  -- Keeping the last shell on the left absorbs the even contribution of the next shell.
-  have hsum (k : ℕ) :
-      (∑ j ∈ Finset.range (k + 1), F j) + F k ≤ 2 * ∑ j ∈ Finset.range (k + 1), O j := by
-    induction k with
-    | zero =>
-      change (∑ j ∈ Finset.range 1, F j) + F 0 ≤ 2 * ∑ j ∈ Finset.range 1, O j
-      simp only [Finset.sum_range_one]
-      linarith only [hzero]
-    | succ k ih =>
-      rw [Finset.sum_range_succ, Finset.sum_range_succ (f := O)]
-      linarith only [ih, hstep k]
-  cases K with
-  | zero => simp
-  | succ k =>
-    have hnonneg : 0 ≤ F k := by dsimp [F]; positivity
-    exact (le_add_of_nonneg_right hnonneg).trans (hsum k)
+  intro S K hS
+  convert clean S hS K
+
+end CollatzProof
