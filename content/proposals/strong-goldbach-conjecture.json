@@ -1,0 +1,18 @@
+{
+  "id": "strong-goldbach-conjecture",
+  "title": "The strong Goldbach conjecture",
+  "statement": "Prove or disprove that for every even integer $N\\ge 4$, there exist prime numbers $p$ and $q$ such that $N=p+q$. Here a prime is an integer greater than $1$ whose only positive divisors are $1$ and itself. The two primes may be equal.",
+  "why_open": "The conjecture comes from Goldbach's letter to Euler of 7 June 1742. Euler recorded the two-prime formulation in his reply of 30 June 1742, attributing it to an earlier communication from Goldbach. Both letters are collected in Leonhard Euler und Christian Goldbach: Briefwechsel 1729\u20131764, edited by A. P. Ju\u0161kevi\u010d and E. Winter (Akademie-Verlag, 1965). Chen Jingrun proved that every sufficiently large even integer is the sum of a prime and an integer with at most two prime factors, counted with multiplicity (Scientia Sinica 16 (1973), 157\u2013176). Tom\u00e1s Oliveira e Silva, Siegfried Herzog, and Silvio Pardi verified the two-prime conjecture for every even integer from $4$ through $4\\times10^{18}$ (Mathematics of Computation 83 (2014), 2033\u20132060, DOI: 10.1090/S0025-5718-2013-02787-1). The unrestricted conjecture remains open and is discussed in the cited Busy Beaver papers.",
+  "references": [
+    "https://arxiv.org/abs/2107.12475",
+    "https://arxiv.org/abs/1605.04343"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "Christian Goldbach"
+  ],
+  "year": 1742,
+  "proposer": "bigdegenenergy"
+}
