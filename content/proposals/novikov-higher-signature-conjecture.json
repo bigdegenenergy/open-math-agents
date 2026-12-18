@@ -1,0 +1,20 @@
+{
+  "id": "novikov-higher-signature-conjecture",
+  "title": "The Novikov conjecture on higher signatures",
+  "statement": "Let $\\Gamma$ be any discrete group, and let $B\\Gamma$ be a connected CW complex with fundamental group $\\Gamma$ and contractible universal cover. For a closed, connected, oriented smooth manifold $M$, a continuous map $f\\colon M\\to B\\Gamma$, and a rational cohomology class $a\\in H^*(B\\Gamma;\\mathbb Q)$, define the higher signature $\\sigma_a(M,f)=\\langle L(TM)\\smile f^*a,[M]\\rangle$. Here $L(TM)$ is the total Hirzebruch $L$-class of the tangent bundle, $[M]$ is the rational fundamental class determined by the orientation, and the pairing evaluates the component of degree $\\dim M$. Prove or disprove that for every such $\\Gamma,M,f,a$, every closed, connected, oriented smooth manifold $N$ of the same dimension, and every orientation-preserving homotopy equivalence $h\\colon N\\to M$, one has $\\sigma_a(N,f\\circ h)=\\sigma_a(M,f)$.",
+  "why_open": "Sergei Novikov formulated the general conjecture in his 1970 essay on Pontrjagin classes and the fundamental group. Jonathan Rosenberg's 2015 survey explains the conjecture and its partial resolutions. It is known for word-hyperbolic groups and for countable groups that coarsely embed into Hilbert space. Gong, Wu, and Yu (2021) also proved it for discrete groups admitting metrically proper isometric actions on admissible Hilbert\u2013Hadamard spaces. The case of arbitrary fundamental groups remains open.",
+  "references": [
+    "https://arxiv.org/abs/1506.05408",
+    "https://arxiv.org/abs/1811.02086"
+  ],
+  "fields": [
+    "Manifolds",
+    "Algebraic Topology",
+    "K-Theory"
+  ],
+  "authors": [
+    "Sergei P. Novikov"
+  ],
+  "year": 1970,
+  "proposer": "bigdegenenergy"
+}
