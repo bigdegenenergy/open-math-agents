@@ -1,0 +1,15 @@
+{
+  "id": "four-dimensional-fractional-liquid-drop-fission",
+  "title": "Does a four-dimensional fractional liquid drop remain spherical at the two-ball crossover?",
+  "statement": "For measurable $E\\subset\\mathbb R^4$ of finite volume, define $P(E)=\\int_E\\int_{\\mathbb R^4\\setminus E}|x-y|^{-9/2}\\,dy\\,dx$ and $D(E)=\\frac12\\int_E\\int_E|x-y|^{-2}\\,dy\\,dx$. Let $F(E)=P(E)+D(E)$ and let $B_v$ be the ball of volume $v$. Set $v_*=[(2^{1/8}-1)P(B_1)/((1-2^{-1/2})D(B_1))]^{8/5}$. By scaling, $F(B_{v_*})=2F(B_{v_*/2})$, the limiting energy of two half-volume balls moved infinitely far apart. Prove or disprove that $F(E)\\ge F(B_{v_*})$ for every measurable $E\\subset\\mathbb R^4$ with $|E|=v_*$.",
+  "why_open": "The cited paper proves ball optimality at the two-ball crossover for the three-dimensional fractional model with Coulomb repulsion. It does not settle the four-dimensional analogue with Newtonian kernel $|x-y|^{-2}$. The scaling comparison rules out ball optimality above $v_*$, but it does not show whether another shape or fragmentation pattern beats the ball at $v_*$ itself.",
+  "references": [
+    "https://arxiv.org/abs/2612.28846v1"
+  ],
+  "fields": [
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Accept a Lean proof of the stated inequality for all Lebesgue-measurable sets of volume $v_*$, or a Lean proof that such a set has strictly smaller energy than $B_{v_*}$. Interpret divergent nonnegative integrals as $+\\infty$.",
+  "proposer": "bigdegenenergy"
+}
