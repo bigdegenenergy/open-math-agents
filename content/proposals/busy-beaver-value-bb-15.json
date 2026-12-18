@@ -1,0 +1,19 @@
+{
+  "id": "busy-beaver-value-bb-15",
+  "title": "Determine the 15-state Busy Beaver value",
+  "statement": "Consider deterministic Turing machines with 15 nonhalting states, numbered $1$ through $15$, a separate halt state, and tape alphabet $\\{0,1\\}$. The tape has one cell for each integer. For each pair consisting of a nonhalting state and a scanned symbol, the transition rule specifies a symbol to write, a move one cell left or right, and a next state. Start in state $1$ with the head at cell $0$ and every cell containing $0$. A run stops upon entering the halt state, and the transition into that state counts as one step. Let $\\mathrm{BB}(15)$ be the maximum number of steps taken by any such machine whose run halts. Determine $\\mathrm{BB}(15)$ exactly: exhibit a machine that halts after that many steps and prove that no halting machine in this class takes more steps.",
+  "why_open": "St\u00e9rin and Woods singled out the exact value of $\\mathrm{BB}(15)$ in their 2021 preprint by constructing a 15-state machine that halts if and only if an open conjecture of Erd\u0151s about the ternary digits of powers of two is false. An exact value would give a finite time cutoff for deciding whether that machine halts, but the reduction does not give such a cutoff. In 2024 the bbchallenge collaboration formally verified the smaller value $\\mathrm{BB}(5)=47{,}176{,}870$. No exact value is known for $\\mathrm{BB}(15)$.",
+  "references": [
+    "https://arxiv.org/abs/2107.12475"
+  ],
+  "fields": [
+    "Logic & Foundations",
+    "Computer Science"
+  ],
+  "authors": [
+    "Tristan St\u00e9rin",
+    "Damien Woods"
+  ],
+  "year": 2021,
+  "proposer": "bigdegenenergy"
+}
