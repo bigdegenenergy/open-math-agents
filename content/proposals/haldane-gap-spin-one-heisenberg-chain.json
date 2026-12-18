@@ -1,0 +1,20 @@
+{
+  "id": "haldane-gap-spin-one-heisenberg-chain",
+  "title": "The spectral gap of the spin-1 Heisenberg antiferromagnet",
+  "statement": "For each even integer $n\\ge 4$, let $\\mathcal H_n=(\\mathbb C^3)^{\\otimes n}$. On $\\mathbb C^3$ with orthonormal basis $e_{-1},e_0,e_1$, define $S^z e_m=m e_m$ for $m\\in\\{-1,0,1\\}$, and define $S^+e_{-1}=\\sqrt{2}e_0$, $S^+e_0=\\sqrt{2}e_1$, and $S^+e_1=0$. Set $S^-=(S^+)^*$, where $*$ denotes the adjoint, and put $S^x=(S^++S^-)/2$ and $S^y=(S^+-S^-)/(2\\mathrm i)$, where $\\mathrm i^2=-1$. For $a\\in\\{x,y,z\\}$, let $S_j^a$ act as $S^a$ on tensor factor $j$ and as the identity on all other factors. Define the periodic antiferromagnetic Hamiltonian by $H_n=\\sum_{j=1}^n\\sum_{a\\in\\{x,y,z\\}}S_j^aS_{j+1}^a$, with $S_{n+1}^a=S_1^a$. Let $E_0(n)$ and $E_1(n)$ be its two lowest eigenvalues, listed in nondecreasing order with multiplicity. Prove or disprove that there exist a real number $\\delta>0$ and an integer $N\\ge 4$ such that $E_1(n)-E_0(n)\\ge\\delta$ for every even integer $n\\ge N$.",
+  "why_open": "This is the spin-1 case of Haldane's integer-spin gap prediction, circulated in a 1981 preprint (archived on arXiv in 2016) and published in 1983. Cubitt, P\u00e9rez-Garc\u00eda, and Wolf cite the Haldane conjecture as open in their 2015 spectral-gap paper. The related AKLT spin-1 chain is rigorously gapped, and Yarotsky proved gap stability under sufficiently small local perturbations of that model. These results do not reach the pure Heisenberg interaction. Numerical studies estimate its gap at about 0.4105 in the normalization above, but a uniform positive lower bound remains unproved.",
+  "references": [
+    "https://arxiv.org/abs/1502.04135",
+    "https://arxiv.org/abs/1612.00076",
+    "https://arxiv.org/abs/math-ph/0412040"
+  ],
+  "fields": [
+    "Quantum Theory",
+    "Operator Theory"
+  ],
+  "authors": [
+    "F. Duncan M. Haldane"
+  ],
+  "year": 1981,
+  "proposer": "bigdegenenergy"
+}
