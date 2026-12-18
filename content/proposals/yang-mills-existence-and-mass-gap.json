@@ -1,0 +1,20 @@
+{
+  "id": "yang-mills-existence-and-mass-gap",
+  "title": "Four-dimensional Yang\u2013Mills existence and mass gap",
+  "statement": "For every compact simple Lie group $G$, construct a nontrivial pure quantum Yang\u2013Mills theory with gauge group $G$ on Euclidean four-space $\\mathbb R^4$, and prove that it has a positive mass gap. The construction must satisfy axiomatic requirements at least as strong as the Osterwalder\u2013Schrader axioms for Euclidean quantum field theory or the Wightman axioms for its relativistic formulation. It must realize the local gauge-invariant observables of Yang\u2013Mills theory, such as those associated with invariant polynomials in the curvature of a $G$-connection. In the resulting Hilbert space, let $H$ be the self-adjoint generator of time translations, normalized so that the vacuum has energy zero. Prove that there exists $\\Delta>0$, which may depend on $G$, such that $\\operatorname{spec}(H)\\cap(0,\\Delta)=\\varnothing$, where $\\operatorname{spec}(H)$ denotes the spectrum of $H$.",
+  "why_open": "Arthur Jaffe and Edward Witten formulated this precise existence-and-gap problem for the Clay Millennium Prize in 2000; see the official problem statement at https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf. Cubitt, Perez-Garcia and Wolf cite it as a specific open spectral-gap problem, distinct from their undecidability theorem for lattice spin systems. Mass gaps have been proved for lattice gauge theories at strong coupling, and Chandra, Chevyrev, Hairer and Shen constructed local stochastic quantization dynamics for three-dimensional Yang\u2013Mills\u2013Higgs theory. These results do not construct the required four-dimensional continuum theory or prove its mass gap.",
+  "references": [
+    "https://arxiv.org/abs/1502.04135",
+    "https://arxiv.org/abs/2201.03487"
+  ],
+  "fields": [
+    "Quantum Theory",
+    "Analysis"
+  ],
+  "authors": [
+    "Arthur Jaffe",
+    "Edward Witten"
+  ],
+  "year": 2000,
+  "proposer": "bigdegenenergy"
+}
