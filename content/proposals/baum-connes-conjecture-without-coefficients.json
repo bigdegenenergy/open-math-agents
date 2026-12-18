@@ -1,0 +1,20 @@
+{
+  "id": "baum-connes-conjecture-without-coefficients",
+  "title": "Baum\u2013Connes conjecture without coefficients",
+  "statement": "For every countable discrete group $\\Gamma$ and each $i\\in\\{0,1\\}$, prove or disprove that the analytic assembly map $\\mu_i\\colon K_i^\\Gamma(\\underline E\\Gamma)\\to K_i(C_r^*(\\Gamma))$ is an isomorphism. Here $\\underline E\\Gamma$ is a $\\Gamma$-CW complex whose fixed-point set under a subgroup $H\\leq\\Gamma$ is contractible if $H$ is finite and empty if $H$ is infinite. The reduced group $C^*$-algebra $C_r^*(\\Gamma)$ is the operator-norm closure of the complex group algebra acting by left translation on the Hilbert space of square-summable functions on $\\Gamma$, and $K_i$ is complex operator $K$-theory.\n\nThe domain $K_i^\\Gamma(\\underline E\\Gamma)$ is the direct limit of the equivariant Kasparov groups $KK_i^\\Gamma(C_0(X),\\mathbb C)$ under inclusion, over $\\Gamma$-invariant subcomplexes $X$ with finitely many cell orbits. Here $C_0(X)$ is the algebra of continuous complex functions vanishing at infinity, with the induced $\\Gamma$-action, and $\\mathbb C$ has the trivial action. On each such $X$, assembly sends a class $z$ to the Kasparov product $[p_X]\\otimes_{C_0(X)\\rtimes_r\\Gamma}j_r^\\Gamma(z)$, where $j_r^\\Gamma$ is Kasparov descent to reduced crossed products and $p_X$ is the projection in $C_0(X)\\rtimes_r\\Gamma$ given by $p_X(g)(x)=c(x)c(g^{-1}x)$. Here $c$ is a nonnegative continuous compactly supported function on $X$ satisfying $\\sum_{g\\in\\Gamma}c(g^{-1}x)^2=1$ for every $x\\in X$. These maps induce $\\mu_i$ on the direct limit.",
+  "why_open": "Baum and Connes formulated the conjecture in 1982 in their work on K-theory for Lie groups and foliations. Rosenberg\u2019s 2015 survey discusses it as an open assembly-map conjecture related to the Novikov conjecture. Higson and Kasparov proved it for groups admitting a proper affine isometric action on a Hilbert space, and Lafforgue proved the version without coefficients for word-hyperbolic groups. The isomorphism remains open for arbitrary countable discrete groups. Known counterexamples to the stronger conjecture with coefficients do not settle this version.",
+  "references": [
+    "https://arxiv.org/abs/1506.05408"
+  ],
+  "fields": [
+    "K-Theory",
+    "Group Theory",
+    "Operator Theory"
+  ],
+  "authors": [
+    "Paul Baum",
+    "Alain Connes"
+  ],
+  "year": 1982,
+  "proposer": "bigdegenenergy"
+}
