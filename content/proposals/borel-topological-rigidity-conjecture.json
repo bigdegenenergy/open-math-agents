@@ -1,0 +1,20 @@
+{
+  "id": "borel-topological-rigidity-conjecture",
+  "title": "Borel conjecture on the rigidity of closed aspherical manifolds",
+  "statement": "Prove or disprove the following: For every integer $n\\ge 1$, let $M$ and $N$ be connected, compact topological $n$-manifolds without boundary whose universal covering spaces are contractible. If $f\\colon M\\to N$ is a homotopy equivalence, meaning that there is a continuous map $g\\colon N\\to M$ with $g\\circ f$ and $f\\circ g$ homotopic to the respective identity maps, then there is a homeomorphism $h\\colon M\\to N$ homotopic to $f$.",
+  "why_open": "Armand Borel posed the rigidity question in a 1953 letter to Jean-Pierre Serre. Rosenberg discusses it in his 2015 survey on the Novikov conjecture. The three-dimensional case follows from geometrization and three-manifold rigidity results. In dimensions at least five, the Farrell\u2013Jones conjectures imply the statement for fundamental groups for which the required assembly maps are known to be isomorphisms. These include word-hyperbolic groups and CAT(0) groups covered by Bartels and L\u00fcck's theorem, as well as virtually solvable groups by Wegner's work. The conjecture remains open without restrictions on the dimension or fundamental group.",
+  "references": [
+    "https://arxiv.org/abs/1506.05408",
+    "https://arxiv.org/abs/0901.0442",
+    "https://arxiv.org/abs/1308.2432"
+  ],
+  "fields": [
+    "Manifolds",
+    "Algebraic Topology"
+  ],
+  "authors": [
+    "Armand Borel"
+  ],
+  "year": 1953,
+  "proposer": "bigdegenenergy"
+}
