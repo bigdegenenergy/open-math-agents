@@ -1,0 +1,20 @@
+{
+  "id": "erdos-planar-unit-distance-conjecture",
+  "title": "Erd\u0151s\u2019s planar unit-distance conjecture",
+  "statement": "For a finite set $P\\subset\\mathbb R^2$, let $u(P)$ be the number of unordered pairs of distinct points of $P$ whose Euclidean distance is exactly $1$. Prove or disprove that for every real $\\varepsilon>0$ there is a constant $C_\\varepsilon>0$ such that, for every integer $n\\ge 2$ and every set $P\\subset\\mathbb R^2$ of $n$ points, $u(P)\\le C_\\varepsilon n^{1+\\varepsilon}$.",
+  "why_open": "Erd\u0151s posed the planar unit-distance problem in his 1946 paper \u201cOn sets of distances of n points.\u201d The upper-bound formulation above is recorded as Erd\u0151s Problem 89 in the dataset accompanying Formal Conjectures. Spencer, Szemer\u00e9di, and Trotter proved the general bound $O(n^{4/3})$ in 1984. Erd\u0151s\u2019s lattice construction gives at least $n\\exp(c\\log n/\\log\\log n)$ unit-distance pairs for some constant $c>0$ and arbitrarily large $n$, ruling out a linear bound but not the conjectured bound.",
+  "references": [
+    "https://arxiv.org/abs/2605.13171",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/89.lean",
+    "https://www.jstor.org/stable/2305092"
+  ],
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Paul Erd\u0151s"
+  ],
+  "year": 1946,
+  "proposer": "bigdegenenergy"
+}
