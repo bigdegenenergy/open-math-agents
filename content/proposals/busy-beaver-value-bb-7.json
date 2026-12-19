@@ -1,0 +1,19 @@
+{
+  "id": "busy-beaver-value-bb-7",
+  "title": "Determine the seven-state Busy Beaver value",
+  "statement": "Consider deterministic Turing machines with seven working states, one designated start state among them, a separate halt state, and tape alphabet $\\{0,1\\}$. The tape is indexed by $\\mathbb Z$, initially contains only zeros, and the head starts at cell $0$ in the start state. For each pair consisting of a working state and a scanned symbol, the transition table specifies a symbol to write, a move by one cell left or right, and a next state. A run stops on entering the halt state, and the transition that enters it counts as one step. Let $BB(7)$ be the maximum number of steps over all machines in this class that halt from this initial configuration. Determine $BB(7)$ exactly: exhibit a machine attaining the claimed value and prove that no halting machine in the class runs longer.",
+  "why_open": "Tibor Rad\u00f3 introduced the busy-beaver problem in 1962. St\u00e9rin and Woods (2021) use the step-count formulation stated here, and Pascal Michel's historical survey records lower bounds for the seven-state, two-symbol case obtained from explicit halting machines. The Busy Beaver Challenge determined the five-state value in 2024, but there is still no known matching upper bound for the seven-state value.",
+  "references": [
+    "https://arxiv.org/abs/2107.12475",
+    "https://arxiv.org/abs/0906.3749"
+  ],
+  "fields": [
+    "Logic & Foundations",
+    "Computer Science"
+  ],
+  "authors": [
+    "Tibor Rad\u00f3"
+  ],
+  "year": 1962,
+  "proposer": "bigdegenenergy"
+}
