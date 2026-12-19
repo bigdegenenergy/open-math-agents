@@ -1,0 +1,18 @@
+{
+  "id": "hadwiger-nelson-chromatic-number-of-plane",
+  "title": "Hadwiger\u2013Nelson problem: the chromatic number of the plane",
+  "statement": "Determine the smallest positive integer $k$ for which there exists a coloring $c:\\mathbb R^2\\to\\{1,\\ldots,k\\}$ such that $c(x)\\ne c(y)$ for every pair of points $x,y\\in\\mathbb R^2$ at Euclidean distance $1$. No measurability or other regularity is required of $c$. The known bounds leave exactly three possibilities: $k=5$, $k=6$, or $k=7$.",
+  "why_open": "Edward Nelson posed the problem in 1950, as documented in de Grey's paper. In 2018, de Grey constructed a finite unit-distance graph that cannot be colored with four colors, raising the lower bound from four to five. A seven-coloring obtained from a hexagonal tiling gives the upper bound. The exact value remains unknown.",
+  "references": [
+    "https://arxiv.org/abs/1804.02385"
+  ],
+  "fields": [
+    "Graph Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "authors": [
+    "Edward Nelson"
+  ],
+  "year": 1950,
+  "proposer": "bigdegenenergy"
+}
