@@ -1,0 +1,20 @@
+{
+  "id": "gromov-lawson-aspherical-positive-scalar-curvature",
+  "title": "Gromov\u2013Lawson conjecture on scalar curvature of closed aspherical manifolds",
+  "statement": "For every integer $n\\ge 2$, let $M$ be a connected smooth $n$-dimensional manifold that is closed (compact and without boundary) and aspherical (its universal covering space is contractible). Prove or disprove that for every smooth Riemannian metric $g$ on $M$ there is a point $x\\in M$ with $\\operatorname{Scal}_g(x)\\le 0$, where $\\operatorname{Scal}_g(x)$ is the scalar curvature of $g$ at $x$. No orientability or spin assumption is imposed.",
+  "why_open": "Gromov and Lawson posed this conjecture in their 1983 paper Positive Scalar Curvature and the Dirac Operator on Complete Riemannian Manifolds. Rosenberg\u2019s 2015 survey discusses the spin case and explains how it follows from the strong Novikov conjecture. Chodosh and Li proved the conjecture in dimensions 4 and 5 using generalized soap bubbles. The conjecture remains open in general.",
+  "references": [
+    "https://arxiv.org/abs/1506.05408",
+    "https://arxiv.org/abs/2008.11888"
+  ],
+  "fields": [
+    "Differential Geometry",
+    "Manifolds"
+  ],
+  "authors": [
+    "Mikhail Gromov",
+    "H. Blaine Lawson Jr."
+  ],
+  "year": 1983,
+  "proposer": "bigdegenenergy"
+}
