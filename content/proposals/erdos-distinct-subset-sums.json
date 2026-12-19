@@ -1,0 +1,21 @@
+{
+  "id": "erdos-distinct-subset-sums",
+  "title": "Erd\u0151s\u2019s distinct subset sums conjecture",
+  "statement": "Does there exist an absolute constant $c>0$ such that, for every positive integer $n$ and every set $A=\\{a_1,\\ldots,a_n\\}$ of $n$ distinct positive integers, the following holds? If $\\sum_{a\\in S}a\\ne\\sum_{a\\in T}a$ for every pair of distinct subsets $S,T\\subseteq A$, then $\\max A\\ge c\\,2^n$. The empty subset is included, and its sum is $0$.",
+  "why_open": "Erd\u0151s posed the problem in 1931. His published account appeared in 1956: P. Erd\u0151s, \u201cProblems and results in additive number theory,\u201d Colloque sur la Th\u00e9orie des Nombres (Bruxelles, 1955), Georges Thone, Li\u00e8ge, and Masson, Paris, pp. 127\u2013137. The conjecture is recorded as Erd\u0151s Problem 1 in the Formal Conjectures benchmark. Dubroff, Fox, and Xu proved in 2020 that $\\max A\\ge\\binom{n}{\\lfloor n/2\\rfloor}$. That bound is of order $2^n/\\sqrt n$, so it does not establish the conjectured constant multiple of $2^n$.",
+  "references": [
+    "https://arxiv.org/abs/2605.13171",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1.lean",
+    "https://www.erdosproblems.com/1",
+    "https://arxiv.org/abs/2006.12988"
+  ],
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "authors": [
+    "Paul Erd\u0151s"
+  ],
+  "year": 1931,
+  "proposer": "bigdegenenergy"
+}
