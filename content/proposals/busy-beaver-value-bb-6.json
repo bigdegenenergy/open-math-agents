@@ -1,0 +1,19 @@
+{
+  "id": "busy-beaver-value-bb-6",
+  "title": "Determine the six-state Busy Beaver value BB(6)",
+  "statement": "Consider deterministic Turing machines with six working states $\\{1,2,3,4,5,6\\}$, a separate halting state $H$, and a tape indexed by $\\mathbb Z$ with alphabet $\\{0,1\\}$. For each working state and scanned symbol, the transition table specifies a symbol to write, a one-cell move left or right, and a next state. Start in state $1$ with the head at cell $0$ and every tape cell set to $0$. For a machine $M$ that enters $H$, let $t(M)$ be the number of transitions before it stops, including the transition into $H$. Determine the exact value of $BB(6)=\\max\\{t(M): M\\text{ is a machine of this kind that enters }H\\}$. A solution must exhibit a machine attaining the claimed value and prove that no halting machine of this kind takes more steps.",
+  "why_open": "Tibor Rad\u00f3 introduced the step-count Busy Beaver problem in 1962. St\u00e9rin and Woods discuss the unresolved small-state values in their 2021 paper. The 2024 determination of $BB(5)=47{,}176{,}870$ settled the five-state case, not the six-state case. Pascal Michel's maintained Busy Beaver competition tables at https://pascal-michel.github.io/bbc.html record the post-2024 status: the five-state step maximum is known exactly, while explicit six-state halting machines provide lower bounds but no matching upper bound is known.",
+  "references": [
+    "https://arxiv.org/abs/2107.12475",
+    "https://arxiv.org/abs/0906.3749"
+  ],
+  "fields": [
+    "Computer Science",
+    "Logic & Foundations"
+  ],
+  "authors": [
+    "Tibor Rad\u00f3"
+  ],
+  "year": 1962,
+  "proposer": "bigdegenenergy"
+}
