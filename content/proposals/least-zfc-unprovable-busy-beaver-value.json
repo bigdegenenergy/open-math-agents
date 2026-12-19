@@ -1,0 +1,20 @@
+{
+  "id": "least-zfc-unprovable-busy-beaver-value",
+  "title": "Least ZFC-unprovable Busy Beaver value",
+  "statement": "For each integer $n\\ge 1$, let $\\mathrm{BB}(n)$ be the maximum number of steps taken by a halting deterministic Turing machine with $n$ nonhalting states, one separate halt state, and two tape symbols, one of which is blank. The machine starts in its designated initial state on a blank tape infinite in both directions. Each step writes a symbol, moves the head one cell left or right, and changes state. The transition into the halt state counts as a step.\n\nFor integers $n\\ge 1$ and $t\\ge 0$, the arithmetic sentence $\\mathrm{BB}(n)=t$ asserts that some machine of this kind halts after exactly $t$ steps and that every machine of this kind that halts does so within $t$ steps. Assuming Zermelo\u2013Fraenkel set theory with the axiom of choice (ZFC) is consistent, determine the least $n\\ge 1$ for which ZFC does not prove this sentence with $t$ set to the actual value of $\\mathrm{BB}(n)$.",
+  "why_open": "Yedidia and Aaronson investigated the first Busy Beaver value unprovable in ZFC in their 2016 preprint, giving an upper bound via a machine whose nonhalting ZFC cannot prove. St\u00e9rin and Woods discuss this line of work in their 2021 paper on small machines encoding open mathematical problems. Stefan O'Rear's 748-state construction gives an upper bound of 748: a proof of the correct Busy Beaver value at that size would certify the machine's nonhalting. The formal verification of $\\mathrm{BB}(5)=47{,}176{,}870$ gives a lower bound of 6, since padding smaller machines to five states supplies a provable finite simulation bound for them. The least index remains unknown.",
+  "references": [
+    "https://arxiv.org/abs/1605.04343",
+    "https://arxiv.org/abs/2107.12475"
+  ],
+  "fields": [
+    "Logic & Foundations",
+    "Computer Science"
+  ],
+  "authors": [
+    "Adam Yedidia",
+    "Scott Aaronson"
+  ],
+  "year": 2016,
+  "proposer": "bigdegenenergy"
+}
