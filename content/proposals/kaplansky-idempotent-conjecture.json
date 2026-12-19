@@ -1,0 +1,21 @@
+{
+  "id": "kaplansky-idempotent-conjecture",
+  "title": "Kaplansky's idempotent conjecture for group rings",
+  "statement": "Let $K$ be any field and let $G$ be any torsion-free group with identity $1_G$; thus $g^n\\ne 1_G$ for every $g\\ne 1_G$ and every integer $n\\ge 1$. The group ring $K[G]$ consists of finite formal sums $\\sum_{g\\in G}a_g g$ with $a_g\\in K$, with coefficientwise addition and multiplication obtained by extending the group law $K$-bilinearly. Must every $e\\in K[G]$ satisfying $e^2=e$ be either $0$ or $1_K1_G$?",
+  "why_open": "Kaplansky recorded the conjecture in his 1970 paper \u201cProblems in the theory of rings.\u201d Rosenberg's 2015 Novikov survey and the survey by L\u00fcck and Reich give the assembly-map context: the algebraic $K$-theoretic Farrell\u2013Jones conjecture implies the idempotent conjecture for torsion-free groups. This gives positive cases including torsion-free word-hyperbolic groups, but the general case remains open. Gardam's 2021 counterexample to the separate unit conjecture does not provide a nontrivial idempotent.",
+  "references": [
+    "https://arxiv.org/abs/1506.05408",
+    "https://arxiv.org/abs/math/0402405",
+    "https://arxiv.org/abs/2102.11818"
+  ],
+  "fields": [
+    "Associative Rings",
+    "Group Theory",
+    "K-Theory"
+  ],
+  "authors": [
+    "Irving Kaplansky"
+  ],
+  "year": 1970,
+  "proposer": "bigdegenenergy"
+}
