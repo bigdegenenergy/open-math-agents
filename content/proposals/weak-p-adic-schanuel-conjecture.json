@@ -1,0 +1,18 @@
+{
+  "id": "weak-p-adic-schanuel-conjecture",
+  "title": "Weak p-adic Schanuel conjecture",
+  "statement": "For every prime $p$, let $\\mathbb C_p$ be the completion of an algebraic closure of $\\mathbb Q_p$, with absolute value normalized by $|p|_p=p^{-1}$. For $u\\in\\mathbb C_p$ with $|u-1|_p\\lt 1$, define $\\log_p(u)=\\sum_{k=1}^{\\infty}(-1)^{k+1}(u-1)^k/k$. Prove that for every integer $n\\ge 1$ and every choice of $u_1,\\ldots,u_n\\in\\mathbb C_p$ algebraic over $\\mathbb Q$ with $|u_i-1|_p\\lt 1$ for each $i$, if $\\log_p(u_1),\\ldots,\\log_p(u_n)$ are linearly independent over $\\mathbb Q$, then they are algebraically independent over $\\mathbb Q$: no nonzero polynomial $P\\in\\mathbb Q[X_1,\\ldots,X_n]$ satisfies $P(\\log_p(u_1),\\ldots,\\log_p(u_n))=0$.",
+  "why_open": "Johnston and Nickel state this logarithmic form as the weak $p$-adic Schanuel conjecture in their 2017 preprint on the $p$-adic Stark conjecture at $s=1$. The one-logarithm case follows from the $p$-adic Hermite\u2013Lindemann theorem. For several logarithms, the Baker\u2013Brumer theorem gives linear independence over the algebraic numbers under the stated hypothesis, but the exclusion of nonlinear polynomial relations remains open in general.",
+  "references": [
+    "https://arxiv.org/abs/1703.06757"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "Henri Johnston",
+    "Andreas Nickel"
+  ],
+  "year": 2017,
+  "proposer": "bigdegenenergy"
+}
