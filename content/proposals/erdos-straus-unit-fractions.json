@@ -1,0 +1,20 @@
+{
+  "id": "erdos-straus-unit-fractions",
+  "title": "Erd\u0151s\u2013Straus conjecture on three unit fractions",
+  "statement": "Prove or disprove that for every integer $n\\ge 2$ there exist positive integers $x,y,z$ such that $\\frac{4}{n}=\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}$. The denominators $x,y,z$ need not be distinct.",
+  "why_open": "Proposed by Erd\u0151s and Straus in 1948, the conjecture is recorded as Erd\u0151s Problem 242 in the Formal Conjectures corpus. It suffices to prove it for prime values of $n$: if $p$ divides $n$, multiplying each denominator in a representation of $4/p$ by $n/p$ gives a representation of $4/n$. Elsholtz and Tao obtained bounds on the average number of representations over prime denominators, and Salez reported computational verification through $10^{17}$. Neither result establishes existence for every prime.",
+  "references": [
+    "https://arxiv.org/abs/2605.13171",
+    "https://arxiv.org/abs/1107.1010",
+    "https://arxiv.org/abs/1406.6307"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "Paul Erd\u0151s",
+    "Ernst G. Straus"
+  ],
+  "year": 1948,
+  "proposer": "bigdegenenergy"
+}
