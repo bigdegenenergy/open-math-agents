@@ -1,0 +1,22 @@
+{
+  "id": "baum-connes-injectivity-with-coefficients",
+  "title": "Baum\u2013Connes injectivity with coefficients",
+  "statement": "Let $G$ be a countable discrete group and let $A$ be a separable complex $C^*$-algebra equipped with an action of $G$ by $*$-automorphisms. Let $\\underline EG$ be a universal proper $G$-CW complex: its fixed-point space for each finite subgroup of $G$ is contractible, and its fixed-point space for each infinite subgroup is empty. For $i\\in\\{0,1\\}$ define $K_i^{\\mathrm{top}}(G;A)=\\varinjlim_X KK_i^G(C_0(X),A)$, where $X$ ranges over the $G$-invariant subcomplexes of $\\underline EG$ with compact quotient $G\\backslash X$, $C_0(X)$ is the algebra of complex continuous functions vanishing at infinity, and $KK_i^G$ denotes equivariant Kasparov theory. Write $A\\rtimes_r G$ for the reduced crossed product and $K_i(A\\rtimes_r G)$ for its operator $K$-theory. The Baum\u2013Connes assembly map $\\mu_{G,A,i}\\colon K_i^{\\mathrm{top}}(G;A)\\to K_i(A\\rtimes_r G)$ is induced on each $X$ by reduced Kasparov descent followed by the Kasparov product with the cut-off projection class in $K_0(C_0(X)\\rtimes_r G)$. Is $\\mu_{G,A,i}$ injective for every such $G$ and $A$ and both degrees $i$?",
+  "why_open": "This is the injectivity half of the coefficient assembly conjecture formulated by Baum, Connes and Higson in their 1994 paper \u201cClassifying space for proper actions and K-theory of group C*-algebras.\u201d Rosenberg's survey explains the connection between assembly injectivity and the Novikov conjecture. Higson and Kasparov proved the coefficient assembly map is an isomorphism for a-T-menable groups in 2001, and Lafforgue proved it is an isomorphism for word-hyperbolic groups in the cited 2012 paper. The Higson\u2013Lafforgue\u2013Skandalis counterexamples concern surjectivity and do not resolve injectivity for arbitrary countable discrete groups and separable coefficients.",
+  "references": [
+    "https://arxiv.org/abs/1506.05408",
+    "https://arxiv.org/abs/1201.4653"
+  ],
+  "fields": [
+    "K-Theory",
+    "Operator Theory",
+    "Group Theory"
+  ],
+  "authors": [
+    "Paul Baum",
+    "Alain Connes",
+    "Nigel Higson"
+  ],
+  "year": 1994,
+  "proposer": "bigdegenenergy"
+}
