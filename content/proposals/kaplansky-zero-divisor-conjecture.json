@@ -1,0 +1,19 @@
+{
+  "id": "kaplansky-zero-divisor-conjecture",
+  "title": "Kaplansky\u2019s Zero-Divisor Conjecture",
+  "statement": "Let $K$ be any field and let $G$ be any torsion-free group, meaning that its identity is its only element of finite order. The group algebra $K[G]$ consists of finite formal sums $\\sum_{g\\in G}a_g g$ with $a_g\\in K$. Addition is coefficientwise, and multiplication is the $K$-bilinear extension of the group multiplication. Prove or disprove that for every such $K$ and $G$, if $a,b\\in K[G]$ satisfy $ab=0$, then $a=0$ or $b=0$.",
+  "why_open": "Kaplansky stated the arbitrary-field problem in his 1957 published problem list. It is stronger than the idempotent conjecture discussed in Rosenberg\u2019s 2015 Novikov survey: a nontrivial idempotent $e$ would give two nonzero factors in $e(1-e)=0$. Kropholler, Linnell, and Moody proved the zero-divisor conjecture for torsion-free elementary amenable groups in 1988. Gardam\u2019s 2021 counterexample to the stronger unit conjecture does not produce zero divisors. The zero-divisor conjecture remains open for arbitrary torsion-free groups, even over the complex numbers.",
+  "references": [
+    "https://arxiv.org/abs/1506.05408",
+    "https://arxiv.org/abs/2102.11818"
+  ],
+  "fields": [
+    "Associative Rings",
+    "Group Theory"
+  ],
+  "authors": [
+    "Irving Kaplansky"
+  ],
+  "year": 1957,
+  "proposer": "bigdegenenergy"
+}
